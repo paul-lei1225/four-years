@@ -1,3 +1,4 @@
+
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
@@ -25,7 +26,7 @@ const hearts = [
     x: 8.5,
     y: 2.5,
     title: 'The beginning',
-    copy: 'The start of our story. Four years ago, I had no idea how many wonderful memories we would make.'
+    copy: 'The funny thing about four years is how quickly it goes by. Somewhere along the way, you became my favorite person, my favorite adventure, and my favorite part of every day.'
   },
   {
     x: 16.5,
@@ -140,10 +141,10 @@ function heart(x, y) {
   rect(p + 13, q + 6, 3, 3, '#ffd6d5');
 }
 
-function draw() {
-  ctx.clearRect(0, 0, 640, 400);
+function draw(drawCharacters = true) {
+  ctx.clearRect(0, 0, 640, 384);
 
-  // Draw the valley
+  // Valley
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       tile(x, y, map[y][x]);
@@ -168,15 +169,15 @@ function draw() {
     if (!h.got) heart(h.x, h.y);
   });
 
-  // Andrea and Paul
-  character(player.x, player.y, '#d88a9a');
-  character(17.2, 2.2, '#7599b5', true);
+  if (drawCharacters) {
+    character(player.x, player.y, '#d88a9a');
+    character(17.2, 2.2, '#7599b5', true);
 
-  // Paul's name label
-  rect(546, 94, 70, 18, '#fff4df');
-  ctx.fillStyle = '#55483e';
-  ctx.font = '10px monospace';
-  ctx.fillText('PAUL', 559, 106);
+    rect(546, 94, 70, 18, '#fff4df');
+    ctx.fillStyle = '#55483e';
+    ctx.font = '10px monospace';
+    ctx.fillText('PAUL', 559, 106);
+  }
 }
 
 function move() {
@@ -200,7 +201,7 @@ function move() {
     player.y = Math.max(0.5, Math.min(11.2, player.y + dy * 0.085));
   }
 
-  // Check for heart collection
+  // Collect hearts
   for (let h of hearts) {
     if (!h.got && Math.hypot(player.x - h.x, player.y - h.y) < 0.75) {
       h.got = true;
@@ -231,7 +232,149 @@ function move() {
   }
 }
 
-// Keyboard controls
+// ==========================================
+// FINAL CUTSCENE: PAUL KISSES ANDREA
+// ==========================================
+
+function startKissCutscene() {
+  started = false;
+  keys = {};
+
+  const duration = 5900;
+  const startTime = performance.now();
+
+  function drawPixelHeart(x, y, scale = 1, color = '#e95f73') {
+    const s = scale;
+
+    ctx.fillStyle = color;
+    ctx.fillRect(x + 3*s, y, 3*s, 3*s);
+    ctx.fillRect(x + 9*s, y, 3*s, 3*s);
+    ctx.fillRect(x, y + 3*s, 15*s, 6*s);
+    ctx.fillRect(x + 3*s, y + 9*s, 9*s, 3*s);
+    ctx.fillRect(x + 6*s, y + 12*s, 3*s, 3*s);
+  }
+
+  function frame(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+
+    // Draw valley with a sunset tint
+    draw(false);
+
+    ctx.fillStyle = 'rgba(238, 145, 112, 0.25)';
+    ctx.fillRect(0, 0, 640, 384);
+
+    // Andrea waits
+    const andreaX = 8.0;
+    const andreaY = 6.1;
+
+    // Paul walks toward Andrea
+    const walkProgress = Math.min(elapsed / 2450, 1);
+    const paulX = 14.0 - walkProgress * 5.0;
+    const paulY = 6.1;
+
+    character(andreaX, andreaY, '#d88a9a');
+
+    // Paul leans in for the kiss
+    const kissProgress = Math.max(
+      0,
+      Math.min((elapsed - 2450) / 850, 1)
+    );
+
+    const lean = kissProgress * 0.45;
+
+    character(
+      paulX - lean,
+      paulY - kissProgress * 0.08,
+      '#7599b5',
+      false
+    );
+
+    // Andrea blushes
+    if (elapsed > 2850) {
+      const blushAlpha = Math.min((elapsed - 2850) / 500, 1);
+
+      ctx.globalAlpha = blushAlpha;
+
+      rect(
+        andreaX * TILE + 22,
+        andreaY * TILE + 14,
+        4, 3,
+        '#ee8795'
+      );
+
+      rect(
+        paulX * TILE - 5,
+        paulY * TILE + 14,
+        4, 3,
+        '#ee8795'
+      );
+
+      ctx.globalAlpha = 1;
+    }
+
+    // Floating hearts
+    if (elapsed > 3000) {
+      const heartTime = elapsed - 3000;
+
+      for (let i = 0; i < 5; i++) {
+        const rise = (heartTime / 34 + i * 19) % 82;
+        const drift = Math.sin((heartTime / 220) + i) * 9;
+
+        const hx = 9.0 * TILE + drift + (i - 2) * 13;
+        const hy = 5.0 * TILE - rise;
+
+        ctx.globalAlpha = Math.max(0.2, 1 - rise / 100);
+
+        drawPixelHeart(
+          hx,
+          hy,
+          i % 2 === 0 ? 1 : 0.75,
+          i % 2 === 0 ? '#e95f73' : '#f5c66d'
+        );
+
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // Cutscene caption
+    ctx.fillStyle = 'rgba(255, 248, 233, 0.92)';
+    ctx.fillRect(170, 22, 300, 30);
+
+    ctx.strokeStyle = '#80634e';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(170, 22, 300, 30);
+
+    ctx.fillStyle = '#624c3e';
+    ctx.textAlign = 'center';
+    ctx.font = '10px monospace';
+
+    ctx.fillText(
+      elapsed < 2450
+        ? 'PAUL IS BACK ON HIS FEET...'
+        : elapsed < 3300
+          ? '...AND HAS SOMETHING FOR ANDREA'
+          : 'A LITTLE KISS FOR HIS FAVORITE PERSON',
+      320,
+      41
+    );
+
+    ctx.textAlign = 'left';
+
+    if (progress < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      document.getElementById('ending').classList.add('show');
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
+// ==========================================
+// KEYBOARD CONTROLS
+// ==========================================
+
 document.addEventListener('keydown', e => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
     e.preventDefault();
@@ -244,28 +387,38 @@ document.addEventListener('keyup', e => {
   keys[e.key] = false;
 });
 
-// Start game
+// ==========================================
+// START GAME
+// ==========================================
+
 document.getElementById('start').onclick = () => {
   document.getElementById('intro').classList.remove('show');
   started = true;
   requestAnimationFrame(move);
 };
 
-// Continue after collecting a heart
+// ==========================================
+// CONTINUE AFTER HEART COLLECTION
+// ==========================================
+
 document.getElementById('continue').onclick = () => {
   document.getElementById('memory').classList.remove('show');
 
   if (collected === 3) {
-    document.getElementById('ending').classList.add('show');
+    startKissCutscene();
   } else {
     started = true;
     requestAnimationFrame(move);
   }
 };
 
-// Restart
+// ==========================================
+// RESTART GAME
+// ==========================================
+
 document.getElementById('again').onclick = () => {
   location.reload();
 };
 
+// Initial draw
 draw();
