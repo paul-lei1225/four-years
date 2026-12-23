@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operation: Save Paul</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">A LITTLE ADVENTURE FOR TWO</div>
+      <h1>Operation: Save Paul <span>♥</span></h1>
+      <p class="intro">
+        Andrea, Paul needs your help! Find the three heart tokens hidden around the valley.
+      </p>
+    </header>
+
+    <section class="game-shell">
+      <div class="hud">
+        <div>
+          <b>ANDREA</b>
+          <span id="status">Find the 3 heart tokens</span>
+        </div>
+        <div class="hearts" id="hearts">♡ ♡ ♡</div>
+      </div>
+
+      <canvas id="game" width="640" height="400"></canvas>
+
+      <div class="controls">
+        <span>MOVE WASD or ARROW KEYS</span>
+        <span>COLLECT ALL 3 HEARTS</span>
+      </div>
+    </section>
+
+    <p class="hint">Explore the paths, trees, and little clearings. The hearts are waiting!</p>
+  </main>
+
+  <div class="overlay show" id="intro">
+    <div class="dialog">
+      <div class="pixel-heart">♥</div>
+      <p class="eyebrow">URGENT VALLEY NEWS</p>
+      <h2>Andrea, we need you!</h2>
+      <p>
+        Paul has been injured and lost three of his hearts.
+        Only you can find the missing heart tokens and bring him back to full health.
+      </p>
+      <button id="start">Start adventure</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="memory">
+    <div class="dialog">
+      <div class="pixel-heart">♥</div>
+      <p class="eyebrow" id="memory-kicker">HEART FOUND</p>
+      <h2 id="memory-title">A little memory</h2>
+      <p id="memory-copy"></p>
+      <button id="continue">Keep going</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ending">
+    <div class="dialog">
+      <div class="pixel-heart">♥ ♥ ♥</div>
+      <p class="eyebrow">QUEST COMPLETE</p>
+      <h2>Paul is feeling better!</h2>
+      <p>
+        Three hearts, four years, and a whole lot more adventures to come.
+        Happy anniversary, Andrea. I love you. — Paul
+      </p>
+      <button id="again">Play again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

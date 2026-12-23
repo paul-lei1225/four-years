@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800&display=swap');
+
+:root {
+  --ink: #493b35;
+  --cream: #fff8e9;
+  --pink: #e97986;
+  --green: #668c55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e9dfc5;
+  color: var(--ink);
+  font-family: Nunito, system-ui, sans-serif;
+  background-image: radial-gradient(#d4c7a7 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.wrap {
+  width: min(760px, 94vw);
+  margin: 28px auto 40px;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(17px, 3vw, 27px);
+  line-height: 1.6;
+  margin: 10px 0;
+  color: #624c3e;
+}
+
+h1 span {
+  color: #df6878;
+}
+
+.eyebrow {
+  font: 9px 'Press Start 2P', monospace;
+  letter-spacing: 1px;
+  color: #9c765d;
+}
+
+.intro {
+  font-size: 17px;
+  margin: 8px 0 22px;
+}
+
+.game-shell {
+  background: var(--cream);
+  border: 4px solid #80634e;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 7px 0 #b49b79, 0 12px 25px #78634a35;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 8px 11px;
+  text-align: left;
+}
+
+.hud b {
+  display: block;
+  font: 10px 'Press Start 2P', monospace;
+  color: var(--green);
+  margin-bottom: 7px;
+}
+
+.hud span {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.hearts {
+  font: 24px 'Press Start 2P', monospace;
+  color: #d85f70;
+  letter-spacing: 4px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid #604d3b;
+  border-radius: 4px;
+  image-rendering: pixelated;
+  background: #8fbd68;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 5px 2px;
+  font: 9px 'Press Start 2P', monospace;
+  color: #7c6854;
+}
+
+.hint {
+  font-weight: 700;
+  color: #79674f;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #332b26b8;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 5;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.dialog {
+  max-width: 430px;
+  width: 100%;
+  background: var(--cream);
+  border: 4px solid #80634e;
+  border-radius: 10px;
+  padding: 28px 25px;
+  box-shadow: 0 8px 0 #4f4137;
+  text-align: center;
+}
+
+.dialog h2 {
+  font: 16px/1.8 'Press Start 2P', monospace;
+  color: var(--green);
+}
+
+.dialog p:not(.eyebrow) {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.pixel-heart {
+  font: 35px 'Press Start 2P', monospace;
+  color: #df6878;
+  margin-bottom: 16px;
+}
+
+button {
+  border: 0;
+  border-bottom: 5px solid #a64d5a;
+  background: #df7180;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 6px;
+  font: 11px 'Press Start 2P', monospace;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+@media (max-width: 520px) {
+  .wrap {
+    margin-top: 18px;
+  }
+
+  .controls {
+    font-size: 7px;
+    flex-direction: column;
+  }
+
+  .hud span {
+    font-size: 12px;
+  }
+
+  .hearts {
+    font-size: 18px;
+  }
+}
