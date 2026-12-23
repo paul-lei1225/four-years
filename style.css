@@ -7,9 +7,7 @@
   --green: #668c55;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -35,9 +33,7 @@ h1 {
   color: #624c3e;
 }
 
-h1 span {
-  color: #df6878;
-}
+h1 span { color: #df6878; }
 
 .eyebrow {
   font: 9px 'Press Start 2P', monospace;
@@ -45,10 +41,7 @@ h1 span {
   color: #9c765d;
 }
 
-.intro {
-  font-size: 17px;
-  margin: 8px 0 22px;
-}
+.intro { font-size: 17px; margin: 8px 0 22px; }
 
 .game-shell {
   background: var(--cream);
@@ -73,10 +66,7 @@ h1 span {
   margin-bottom: 7px;
 }
 
-.hud span {
-  font-weight: 800;
-  font-size: 14px;
-}
+.hud span { font-weight: 800; font-size: 14px; }
 
 .hearts {
   font: 24px 'Press Start 2P', monospace;
@@ -104,10 +94,7 @@ canvas {
   color: #7c6854;
 }
 
-.hint {
-  font-weight: 700;
-  color: #79674f;
-}
+.hint { font-weight: 700; color: #79674f; }
 
 .overlay {
   display: none;
@@ -120,9 +107,7 @@ canvas {
   z-index: 5;
 }
 
-.overlay.show {
-  display: flex;
-}
+.overlay.show { display: flex; }
 
 .dialog {
   max-width: 430px;
@@ -140,10 +125,7 @@ canvas {
   color: var(--green);
 }
 
-.dialog p:not(.eyebrow) {
-  font-size: 17px;
-  line-height: 1.55;
-}
+.dialog p:not(.eyebrow) { font-size: 17px; line-height: 1.55; }
 
 .pixel-heart {
   font: 35px 'Press Start 2P', monospace;
@@ -163,26 +145,22 @@ button {
   margin-top: 8px;
 }
 
-button:active {
-  transform: translateY(3px);
-  border-bottom-width: 2px;
+button:active { transform: translateY(3px); border-bottom-width: 2px; }
+
+#ending .dialog {
+  animation: ending-pop 650ms cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+@keyframes ending-pop {
+  from { opacity: 0; transform: translateY(22px) scale(.88); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (max-width: 520px) {
-  .wrap {
-    margin-top: 18px;
-  }
-
-  .controls {
-    font-size: 7px;
-    flex-direction: column;
-  }
-
-  .hud span {
-    font-size: 12px;
-  }
-
-  .hearts {
-    font-size: 18px;
-  }
+  .wrap { margin-top: 18px; }
+  .controls { font-size: 7px; flex-direction: column; }
+  .hud span { font-size: 12px; }
+  .hearts { font-size: 18px; }
+  .dialog { padding: 23px 18px; }
+  .dialog h2 { font-size: 13px; }
 }
